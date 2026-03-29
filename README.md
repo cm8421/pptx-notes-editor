@@ -25,6 +25,12 @@ git clone https://github.com/cm8421/pptx-notes-editor.git
 cp pptx-notes-editor/SKILL.md ~/.claude/skills/pptx-notes-editor/SKILL.md
 ```
 
+### Via skills CLI
+
+```bash
+npx skills add cm8421/pptx-notes-editor
+```
+
 ## Usage
 
 In Claude Code, simply describe what you want to do with your PPTX notes:

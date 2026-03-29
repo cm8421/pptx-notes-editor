@@ -131,14 +131,15 @@ sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g'
 - Create empathy and engagement with the audience
 
 ### Important Notes
+- **MUST confirm before modifying**: After generating notes draft, show it to the user and get explicit confirmation before executing any XML modification. Do NOT modify any notes without user confirmation
 - If the original PPT notes are dry bullet-point lists, you need to **completely rewrite** them in narrative style
 - If the original notes are already in narrative style, you can refine and improve them
 - Do NOT assume "keep the original style" - determine the style based on the target presentation context
 
 ### Modification Process
 1. Read current notes content page by page
-2. Show to user and confirm modification direction
-3. Use Edit tool to modify `<a:t>` text in XML
+2. Show to user and confirm modification direction, **generate notes draft and present to user**
+3. **MUST wait for user's explicit confirmation** before using Edit tool to modify `<a:t>` text in XML. Do NOT execute any modification without user confirmation
 4. Get user confirmation before moving to next page
 
 ### Edit Tool Usage Examples
