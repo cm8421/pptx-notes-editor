@@ -137,10 +137,46 @@ sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g'
 - Do NOT assume "keep the original style" - determine the style based on the target presentation context
 
 ### Modification Process
-1. Read current notes content page by page
-2. Show to user and confirm modification direction, **generate notes draft and present to user**
-3. **MUST wait for user's explicit confirmation** before using Edit tool to modify `<a:t>` text in XML. Do NOT execute any modification without user confirmation
-4. Get user confirmation before moving to next page
+
+#### Step 0: Use AskUserQuestion to let user select page range and notes style
+
+**Page Range Selection** (multiSelect=false):
+- All pages
+- Only pages without notes
+- Only pages with existing notes
+- Custom range (user inputs e.g. "1-5,8,10-12")
+
+**Notes Style Selection** (multiSelect=false):
+- Narrative style (storytelling, conversational, with beginning/development/climax/conclusion)
+- Concise bullet points (distill key information, brief and powerful)
+- Verbatim script (complete spoken script that can be read aloud directly)
+- Custom style (user describes desired style)
+
+**Language Selection** (multiSelect=false, optional):
+- Keep original language
+- Chinese
+- English
+
+#### Step 1+: Page-by-page modification
+
+1. Based on selected page range, read slide content summary page by page (extract key text from slideN.xml)
+2. Read current notes (from corresponding notesSlide)
+3. Show both to user in this format:
+
+```
+--- Page N ---
+[Slide Content]
+Title: xxx
+Points: aaa, bbb, ccc
+Charts: [brief description if any]
+
+[Current Notes]
+(show full existing notes, or "None" if empty)
+```
+
+4. Generate notes draft according to user's selected style, **present to user**
+5. **MUST wait for user's explicit confirmation** before using Edit tool to modify `<a:t>` text in XML. Do NOT execute any modification without user confirmation
+6. Get user confirmation before moving to next page
 
 ### Edit Tool Usage Examples
 
