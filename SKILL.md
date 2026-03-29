@@ -157,10 +157,43 @@ sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g'
 - Chinese
 - English
 
-#### Step 1+: Page-by-page modification
+#### Step 1: Read through entire PPT content (build global context)
+
+Before modifying page by page, **you MUST read through all slides to build global context**:
+
+```bash
+# Batch extract text summary from all slides (macOS compatible)
+for f in pptx-unpacked/ppt/slides/slide*.xml; do
+  slide=$(basename "$f" .xml)
+  echo "=== $slide ==="
+  grep -oh '<a:t>[^<]*</a:t>' "$f" | sed 's/<a:t>\([^<]*\)<\/a:t>/\1/g'
+  echo ""
+done
+```
+
+After reading, present a global overview to the user:
+```
+[PPT Global Overview]
+Total: X pages, Theme: xxx
+Page 1: Opening - xxx
+Page 2: Background - xxx
+Page 3: Core argument - xxx
+...
+Page X: Summary - xxx
+
+Narrative arc: xxx → xxx → xxx
+```
+
+**Purpose of reading through**:
+- Understand the overall narrative arc and logical structure
+- Know each page's role (setup, core argument, case study, turning point, summary)
+- Avoid content duplication or logical gaps between notes
+- Provide contextual support for subsequent page-by-page design
+
+#### Step 2+: Page-by-page modification
 
 1. Based on selected page range, read slide content summary page by page (extract key text from slideN.xml)
-2. Read current notes (from corresponding notesSlide)
+2. Read current notes (from corresponding notesSlide), **leverage Step 1's global context to understand this page's role**
 3. Show both to user in this format:
 
 ```
