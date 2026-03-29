@@ -12,12 +12,17 @@ A [Claude Code](https://claude.ai/code) skill for editing PowerPoint speaker not
 
 ## Install
 
-```bash
-# Copy to your Claude Code skills directory
-cp SKILL.md ~/.claude/skills/pptx-notes-editor/SKILL.md
+### One-line install (Recommended)
 
-# Or install as a .skill file
-cp pptx-notes-editor.skill ~/.claude/skills/pptx-notes-editor.skill
+```bash
+mkdir -p ~/.claude/skills/pptx-notes-editor && curl -fsSL https://raw.githubusercontent.com/cm8421/pptx-notes-editor/main/SKILL.md -o ~/.claude/skills/pptx-notes-editor/SKILL.md
+```
+
+### Manual install
+
+```bash
+git clone https://github.com/cm8421/pptx-notes-editor.git
+cp pptx-notes-editor/SKILL.md ~/.claude/skills/pptx-notes-editor/SKILL.md
 ```
 
 ## Usage
