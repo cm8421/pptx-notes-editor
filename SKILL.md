@@ -1,7 +1,7 @@
 ---
 name: pptx-notes-editor
 description: |
-  A speech notes editor for modifying PPT slide notes. Use this skill when you need to: (1) modify PowerPoint speaker notes, (2) export PPT notes to Markdown or Word documents, (3) rewrite notes in narrative style, (4) unpack/pack PPTX files.
+  PowerPoint speaker notes editor for AI agents. Use when the user needs to: (1) modify PPT speaker notes, (2) export notes to Markdown, (3) rewrite notes in narrative/concise/verbatim style, (4) unpack/pack PPTX files. Works with Claude Code, OpenClaw, and any agent that supports SKILL.md.
 ---
 
 # PPTX Notes Editor
@@ -91,7 +91,7 @@ Notes text is inside `<a:t>` tags.
 # List all notes files
 ls pptx-unpacked/ppt/notesSlides/
 
-# Use Read tool to read individual notes file
+# Use file reading tool to read individual notes file
 # Notes text is in <a:t> tags
 ```
 
@@ -138,21 +138,23 @@ sed 's/&lt;/</g; s/&gt;/>/g; s/&amp;/\&/g; s/&quot;/"/g'
 
 ### Modification Process
 
-#### Step 0: Use AskUserQuestion to let user select page range and notes style
+#### Step 0: Ask user to select page range and notes style
 
-**Page Range Selection** (multiSelect=false):
+Present the user with the following choices before starting:
+
+**Page Range Selection**:
 - All pages
 - Only pages without notes
 - Only pages with existing notes
 - Custom range (user inputs e.g. "1-5,8,10-12")
 
-**Notes Style Selection** (multiSelect=false):
+**Notes Style Selection**:
 - Narrative style (storytelling, conversational, with beginning/development/climax/conclusion)
 - Concise bullet points (distill key information, brief and powerful)
 - Verbatim script (complete spoken script that can be read aloud directly)
 - Custom style (user describes desired style)
 
-**Language Selection** (multiSelect=false, optional):
+**Language Selection** (optional):
 - Keep original language
 - Chinese
 - English
@@ -208,15 +210,14 @@ Charts: [brief description if any]
 ```
 
 4. Generate notes draft according to user's selected style, **present to user**
-5. **MUST wait for user's explicit confirmation** before using Edit tool to modify `<a:t>` text in XML. Do NOT execute any modification without user confirmation
+5. **MUST wait for user's explicit confirmation** before modifying `<a:t>` text in XML. Do NOT execute any modification without user confirmation
 6. Get user confirmation before moving to next page
 
-### Edit Tool Usage Examples
+### XML Modification Notes
 
-**XML Modification Notes**:
-- Edit tool requires exact string matching
+- Require exact string matching when modifying XML
 - Newlines in XML may display as literal `\n`
-- Recommend using Grep first to confirm exact string
+- Recommend searching file content first to confirm exact string
 
 ```xml
 <!-- Replace entire <a:t> tag content -->
@@ -251,8 +252,8 @@ Modify each `<a:t>` tag separately.
 ### Batch Operations Guide
 
 If you need to uniformly modify similar content in multiple places:
-1. Use Grep to confirm all locations that need modification
-2. Use Edit tool to modify each one individually
+1. Search file content to confirm all locations that need modification
+2. Modify each one individually
 3. Verify after each modification
 
 ## 5. Pack PPTX
@@ -347,7 +348,7 @@ echo "Export complete: $output"
 
 ### Issue: PPT Won't Open After Modification
 - **Cause**: XML structure was corrupted (e.g., unclosed tags, special characters not escaped)
-- **Solution**: When using Edit tool, ensure complete `<a:t>...</a:t>` structure is preserved
+- **Solution**: When modifying XML, ensure complete `<a:t>...</a:t>` structure is preserved
 
 ### Issue: Modified Text Has No Effect
 - **Cause**: Modified the wrong notesSlide file
@@ -370,8 +371,8 @@ cat pptx-unpacked/ppt/slides/_rels/slide5.xml.rels | grep -i "notesSlide"
 # 3. Read page 5 notes (corresponds to notesSlide3.xml, macOS compatible)
 grep -oh '<a:t>[^<]*</a:t>' pptx-unpacked/ppt/notesSlides/notesSlide3.xml | sed 's/<a:t>\([^<]*\)<\/a:t>/\1/g'
 
-# 4. Modify notes (use Edit tool)
-# Edit <a:t>Old content</a:t> to <a:t>New content</a:t> in notesSlide3.xml
+# 4. Modify notes (edit XML file)
+# Replace <a:t>Old content</a:t> with <a:t>New content</a:t> in notesSlide3.xml
 
 # 5. Pack
 cd pptx-unpacked && zip -r ../demo-new.pptx . -x "*.py" -x ".DS_Store"
